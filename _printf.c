@@ -1,4 +1,5 @@
 #include "main.h"
+#include <limits.h>
 
 /**
  * print_char - prints a character
@@ -47,7 +48,7 @@ static int print_number(va_list args)
 	int number = va_arg(args, int);
 	int count = 0, i = 0;
 	unsigned int n;
-	char digits[12];
+	char digits[sizeof(unsigned int) * CHAR_BIT];
 
 	if (number < 0)
 	{
