@@ -22,7 +22,7 @@ The unsigned helper now rejects bases below 2 or above 16. The signed conversion
 
 ## Testing
 
-Runtime verification remains pending. The changes were reviewed statically with AI assistance. No confirmed execution results are available for GCC, UBSan, Betty or the official checker.
+Runtime verification was executed on Linux using GCC with -Wall -Wextra -Werror -pedantic -std=gnu89 -fsanitize=undefined. The repository source logic was transcribed locally with condensed formatting because cloning failed (DNS unavailable). The combined output was `0|-2147483648|2147483647|4294967295|10000000000|100|ff|FF` with return count 57. Invalid bases 0, 1 and 17 returned -1 without output. Valid bases 2 and 16 produced 101 and ff with counts 3 and 2. Automated output and return-value assertions passed, exit status was 0, and stderr was empty. Betty was unavailable and the official checker was not run. These are AI-assisted tests of the transcribed source, not a verified exact checkout or personal manual test.
 
 ## Conclusion
 
