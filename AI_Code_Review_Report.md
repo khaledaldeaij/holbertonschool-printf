@@ -24,7 +24,7 @@ The existing valid conversion behavior is intended to remain unchanged. The orig
 
 Compile with gcc -Wall -Wextra -Werror -pedantic -std=gnu89 and a separate test main. Compare output and return counts for zero, INT_MIN, INT_MAX, UINT_MAX, binary 1024, octal and both hexadecimal cases. Directly exercise the unsigned helper through a variadic test wrapper with bases 0, 1 and 17; expect -1 and no output. Test base 2 and 16 as valid boundaries.
 
-Runtime verification: GCC compilation passed with -Wall -Wextra -Werror -pedantic -std=gnu89 -fsanitize=undefined on Linux. A locally transcribed, formatting-condensed copy of the repository source was tested because direct cloning was unavailable. The combined output was `0|-2147483648|2147483647|4294967295|10000000000|100|ff|FF` (57 characters). Bases 0, 1 and 17 returned -1 without output; base 2 with value 5 produced 101 (count 3), and base 16 with value 255 produced ff (count 2). Automated assertions passed, process exit code was 0, and stderr was empty. Betty and the official checker were unavailable; exact repository checkout and personal manual verification remain untested.
+Runtime verification remains pending. The changes were reviewed statically with AI assistance. No confirmed execution results are available for GCC, UBSan, Betty or the official checker.
 
 ## Reflection prompts for the individual reviewer
 
