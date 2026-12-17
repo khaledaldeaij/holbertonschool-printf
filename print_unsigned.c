@@ -16,6 +16,9 @@ int print_unsigned(va_list args, unsigned int base, int uppercase)
 	const char *digits = "0123456789abcdef";
 	int i = 0, count = 0;
 
+	if (base < 2 || base > 16)
+		return (-1);
+
 	if (uppercase)
 		digits = "0123456789ABCDEF";
 
