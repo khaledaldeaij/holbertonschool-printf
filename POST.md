@@ -22,9 +22,7 @@ The unsigned helper now rejects bases below 2 or above 16. The signed conversion
 
 ## Testing
 
-The planned checks cover zero, INT_MIN, INT_MAX, UINT_MAX, binary output, octal output, uppercase and lowercase hexadecimal, and invalid bases passed directly to the helper. Both output and return values should be checked.
-
-The changes were reviewed against the source with AI assistance. Runtime test results have not yet been recorded, so this article does not claim that the tests or the Holberton checker passed.
+Runtime verification: PASS on Linux using GCC with -Wall -Wextra -Werror -pedantic -std=gnu89 -fsanitize=undefined. Source logic was copied from the repository into a local test directory (formatting and comments were condensed; direct cloning was unavailable). A combined conversion test produced 0|-2147483648|2147483647|4294967295|10000000000|100|ff|FF with return count 57. Direct helper calls with bases 0, 1 and 17 returned -1 without output; base 2 with value 5 produced 101 (count 3), and base 16 with value 255 produced ff (count 2). Output and counts matched automated assertions; no UBSan diagnostics appeared. Betty and the official Holberton checker were not available. These are AI-assisted local test results, not a claim of personal manual testing.
 
 ## Conclusion
 
