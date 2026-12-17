@@ -70,6 +70,28 @@ The implementation uses local buffers and does not perform dynamic memory alloca
 
 The Valgrind test run reported zero memory errors and no memory leaks. Overall, the implementation demonstrates safe memory management for the tested cases, with the limitations described above.
 
-### 8. Reviewer
+### 8. AI Review Findings
+
+1. **Memory Allocation:** The implementation does not use dynamic memory allocation. No malloc, calloc, or realloc calls are present.
+
+2. **NULL Pointer Handling:** The implementation handles a NULL format pointer by returning -1 and handles a NULL string by printing "(null)".
+
+3. **Integer Overflow Safety:** The print_number function handles INT_MIN safely by avoiding direct negation of the minimum signed integer.
+
+### 9. Limitations Identified
+
+1. **Write Error Handling:** The write() return values are not checked. This is a limitation because write() may fail or perform a partial write.
+
+2. **Base Validation:** The print_unsigned function assumes that the supplied base is valid. Current conversion calls use valid bases (8, 10, and 16), but the helper does not independently validate its input.
+
+### 10. Personal Reflection
+
+I agree with the findings about NULL handling, integer conversion, and the absence of dynamic memory allocation because they match the actual source code.
+
+I also agree that ignoring write() return values is a limitation. However, the lack of base validation is mainly a concern if print_unsigned is called with an invalid base. The current implementation uses valid bases internally.
+
+This review helped me understand that AI findings should be checked against the actual code. Not every limitation represents an active bug, and recommendations must be evaluated in context.
+
+### Reviewer
 
 Mariam
